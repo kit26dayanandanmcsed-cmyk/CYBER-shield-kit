@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pasumai Payanam</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- 1st Screen: Login Page -->
+  <div id="loginScreen" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <svg class="farmer-emblem" viewBox="0 0 100 100" aria-label="Pasumai Payanam Logo">
+          <circle cx="50" cy="50" r="46" fill="#fff9dc" stroke="#d9a420" stroke-width="4"></circle>
+          <path d="M12,68 Q50,55 88,68 A44,44 0 0,1 12,68 Z" fill="#2d7a47"></path>
+          <circle cx="50" cy="36" r="12" fill="#f3c69f"></circle>
+          <path d="M35,34 Q50,20 65,34 Z" fill="#ffffff" stroke="#144a32" stroke-width="2"></path>
+          <path d="M34,68 Q38,49 50,49 Q62,49 66,68 Z" fill="#ffffff" stroke="#144a32" stroke-width="2"></path>
+          <line x1="22" y1="45" x2="78" y2="33" stroke="#7c4a1d" stroke-width="4" stroke-linecap="round"></line>
+          <path d="M74,33 L82,25 L79,40 Z" fill="#7c4a1d"></path>
+        </svg>
+        <div>
+          <h1>Pasumai Payanam</h1>
+          <p>From ploughing to selling, one platform for every farmer</p>
+        </div>
+      </div>
+
+      <div class="auth-body">
+        <h2>Login</h2>
+        <p class="auth-sub">Enter your mobile number and password to open the platform.</p>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginMobile">Mobile Number</label>
+            <input type="tel" id="loginMobile" placeholder="e.g. 9876543210" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password / PIN</label>
+            <input type="password" id="loginPassword" placeholder="Enter password" required>
+          </div>
+          <div id="loginError" class="error-msg" style="display:none;"></div>
+          <button type="submit" class="btn btn-green" style="width:100%;">Login</button>
+        </form>
+
+        <div class="auth-switch">
+          <span>New to Pasumai Payanam?</span>
+          <button type="button" id="goToSignupBtn" class="btn btn-gold" style="width:100%; margin-top:8px;">Sign Up
+            (Create Account)</button>
+        </div>
+
+        <p class="note-small" style="text-align:center; margin-top:12px;">
+          Demo Login: Mobile <strong>9876543210</strong> &bull; Password <strong>1234</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2nd Screen: Sign Up Page (shown after clicking Sign Up) -->
+  <div id="signupScreen" class="auth-wrapper" style="display:none;">
+    <div class="auth-card">
+      <div class="auth-header">
+        <svg class="farmer-emblem" viewBox="0 0 100 100" aria-label="Pasumai Payanam Logo">
+          <circle cx="50" cy="50" r="46" fill="#fff9dc" stroke="#d9a420" stroke-width="4"></circle>
+          <path d="M12,68 Q50,55 88,68 A44,44 0 0,1 12,68 Z" fill="#2d7a47"></path>
+          <circle cx="50" cy="36" r="12" fill="#f3c69f"></circle>
+          <path d="M35,34 Q50,20 65,34 Z" fill="#ffffff" stroke="#144a32" stroke-width="2"></path>
+          <path d="M34,68 Q38,49 50,49 Q62,49 66,68 Z" fill="#ffffff" stroke="#144a32" stroke-width="2"></path>
+          <line x1="22" y1="45" x2="78" y2="33" stroke="#7c4a1d" stroke-width="4" stroke-linecap="round"></line>
+          <path d="M74,33 L82,25 L79,40 Z" fill="#7c4a1d"></path>
+        </svg>
+        <div>
+          <h1>Pasumai Payanam</h1>
+          <p>Create your account to get started</p>
+        </div>
+      </div>
+
+      <div class="auth-body">
+        <h2>Sign Up</h2>
+        <p class="auth-sub">Fill in your details below to register.</p>
+
+        <form id="signupForm">
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <input type="text" id="signupName" placeholder="Enter your name" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="signupRole">Your Role</label>
+              <select id="signupRole">
+                <option value="Farmer">Farmer</option>
+                <option value="Tractor Operator">Tractor Operator</option>
+                <option value="Harvesting Worker">Harvesting Worker</option>
+                <option value="Broker / Buyer">Broker / Buyer</option>
+                <option value="Transport Driver">Transport Driver</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="signupMobile">Mobile Number</label>
+              <input type="tel" id="signupMobile" placeholder="e.g. 9876500001" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="signupLocation">Location</label>
+            <input type="text" id="signupLocation" placeholder="Village, District, State" required>
+          </div>
+          <div class="form-group">
+            <label for="signupPassword">Create Password / PIN</label>
+            <input type="password" id="signupPassword" placeholder="Minimum 4 characters" minlength="4" required>
+          </div>
+          <button type="submit" class="btn btn-green" style="width:100%;">Create Account &amp; Enter</button>
+        </form>
+
+        <div class="auth-switch">
+          <button type="button" id="goToLoginBtn" class="btn btn-outline" style="width:100%; margin-top:8px;">Back to
+            Login</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3rd Screen: Main Platform (Shown after Login / Sign Up) -->
+  <div id="mainApp" style="display:none;">
+
+    <!-- Top Navigation -->
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <a href="#home" class="brand" id="brandHomeLink">
+          <div class="brand-icon">PP</div>
+          <div class="brand-text">
+            <h1>Pasumai Payanam</h1>
+            <span>From ploughing to selling</span>
+          </div>
+        </a>
+
+        <div class="user-nav-actions">
+          <span id="loggedUserBadge" class="user-pill">Farmer</span>
+          <button type="button" id="logoutBtn" class="btn btn-gold btn-sm">Logout</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Banner (No team member names) -->
+    <header id="home" class="hero">
+      <div class="container hero-single">
+        <div class="hero-logo-row">
+          <svg class="farmer-emblem" viewBox="0 0 100 100" aria-label="Pasumai Payanam Logo">
+            <circle cx="50" cy="50" r="46" fill="#fff9dc" stroke="#d9a420" stroke-width="4"></circle>
+            <path d="M12,68 Q50,55 88,68 A44,44 0 0,1 12,68 Z" fill="#2d7a47"></path>
+            <circle cx="50" cy="36" r="12" fill="#f3c69f"></circle>
+            <path d="M35,34 Q50,20 65,34 Z" fill="#ffffff" stroke="#144a32" stroke-width="2"></path>
+            <path d="M34,68 Q38,49 50,49 Q62,49 66,68 Z" fill="#ffffff" stroke="#144a32" stroke-width="2"></path>
+            <line x1="22" y1="45" x2="78" y2="33" stroke="#7c4a1d" stroke-width="4" stroke-linecap="round"></line>
+            <path d="M74,33 L82,25 L79,40 Z" fill="#7c4a1d"></path>
+          </svg>
+          <div>
+            <h2>Pasumai Payanam</h2>
+            <p style="margin-bottom:0;">From ploughing to selling, one platform for every farmer.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simple Wheat Field Footer Banner inspired by PPT slides -->
+      <svg class="wheat-banner" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,70 L0,52 Q300,25 650,48 T1200,36 L1200,70 Z" fill="#1b593d"></path>
+        <path d="M0,70 L0,58 Q400,40 820,56 T1200,48 L1200,70 Z" fill="#0f3825"></path>
+        <circle cx="1060" cy="24" r="18" fill="#e9d279" opacity="0.55"></circle>
+        <!-- Wheat stalks -->
+        <g stroke="#e0b238" stroke-width="2" fill="#e0b238">
+          <line x1="720" y1="68" x2="720" y2="34"></line>
+          <ellipse cx="720" cy="30" rx="3" ry="6"></ellipse>
+          <line x1="750" y1="68" x2="750" y2="28"></line>
+          <ellipse cx="750" cy="24" rx="3" ry="6"></ellipse>
+          <line x1="785" y1="68" x2="785" y2="38"></line>
+          <ellipse cx="785" cy="34" rx="3" ry="6"></ellipse>
+          <line x1="830" y1="68" x2="830" y2="30"></line>
+          <ellipse cx="830" cy="26" rx="3" ry="6"></ellipse>
+          <line x1="875" y1="68" x2="875" y2="36"></line>
+          <ellipse cx="875" cy="32" rx="3" ry="6"></ellipse>
+          <line x1="920" y1="68" x2="920" y2="26"></line>
+          <ellipse cx="920" cy="22" rx="3" ry="6"></ellipse>
+          <line x1="965" y1="68" x2="965" y2="34"></line>
+          <ellipse cx="965" cy="30" rx="3" ry="6"></ellipse>
+          <line x1="1010" y1="68" x2="1010" y2="28"></line>
+          <ellipse cx="1010" cy="24" rx="3" ry="6"></ellipse>
+          <line x1="1055" y1="68" x2="1055" y2="35"></line>
+          <ellipse cx="1055" cy="31" rx="3" ry="6"></ellipse>
+          <line x1="1100" y1="68" x2="1100" y2="29"></line>
+          <ellipse cx="1100" cy="25" rx="3" ry="6"></ellipse>
+          <line x1="1145" y1="68" x2="1145" y2="33"></line>
+          <ellipse cx="1145" cy="29" rx="3" ry="6"></ellipse>
+        </g>
+      </svg>
+    </header>
+
+    <!-- Buttons Above for Other Options -->
+    <div class="option-bar-wrap">
+      <div class="container">
+        <p class="option-bar-label">Choose an Option:</p>
+        <div class="option-bar" id="optionBar">
+          <button type="button" class="option-btn" data-target="farmer">Farmer Profile</button>
+          <button type="button" class="option-btn" data-target="tractor">Tractor Operators</button>
+          <button type="button" class="option-btn" data-target="soil">Soil Profile</button>
+          <button type="button" class="option-btn" data-target="calendar">Cultivation Calendar</button>
+          <button type="button" class="option-btn" data-target="disease">Crop &amp; Disease Help</button>
+          <button type="button" class="option-btn" data-target="harvesters">Harvesting Workers</button>
+          <button type="button" class="option-btn" data-target="brokers">Brokers</button>
+          <button type="button" class="option-btn" data-target="marketplace">Buyer Marketplace</button>
+          <button type="button" class="option-btn" data-target="transport">Transportation</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: Problem Statement & Proposed Solution -->
+    <section id="problem" class="section app-panel">
+      <div class="container">
+        <div class="section-header">
+
+          <h2>Problem Statement &amp; Proposed Solution</h2>
+          <p>At every stage, from ploughing to selling, farmers struggle to find the right people, information and fair
+            prices.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Problems Faced by Farmers</h3>
+            <ul class="problem-list">
+              <li><strong>Ploughing:</strong> finding tractors and equipment</li>
+              <li><strong>Sowing:</strong> knowing the right crop and season</li>
+              <li><strong>Growth:</strong> soil, disease and fertilizer doubts</li>
+              <li><strong>Harvest:</strong> getting trained workers on time</li>
+              <li><strong>Selling:</strong> middlemen and unfair prices</li>
+              <li><strong>Transport:</strong> unreliable, costly vehicles</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Proposed Solution: Pasumai Payanam</h3>
+            <p style="font-size: 14px; margin-bottom: 10px;">A single website where a farmer can connect with every
+              person involved in the journey:</p>
+            <ul class="solution-list">
+              <li>&#10004; Tractor operators</li>
+              <li>&#10004; Soil and crop advisors</li>
+              <li>&#10004; Harvesting workers</li>
+              <li>&#10004; Brokers and buyers</li>
+              <li>&#10004; Transport drivers</li>
+            </ul>
+            <div class="quick-links">
+              <button type="button" class="btn btn-green btn-sm quick-open-btn" data-target="tractor">Find
+                Tractor</button>
+              <button type="button" class="btn btn-green btn-sm quick-open-btn" data-target="soil">Check Soil</button>
+              <button type="button" class="btn btn-green btn-sm quick-open-btn" data-target="calendar">Crop
+                Calendar</button>
+              <button type="button" class="btn btn-green btn-sm quick-open-btn" data-target="marketplace">Buyer
+                Marketplace</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Farmer Registration -->
+    <section id="farmer" class="section app-panel" style="display:none;">
+      <div class="container">
+        <div class="section-header">
+
+          <h2>Create Your Own Profile</h2>
+          <p>Register once as a farmer to book tractors, check crop plans, hire harvest teams, and sell to verified
+            buyers.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Farmer Profile Form</h3>
+            <form id="farmerForm">
+              <div class="photo-upload">
+                <div class="photo-circle" id="farmerFormThumb">Photo</div>
+                <label class="file-btn">
+                  + Add Photo
+                  <input type="file" id="farmerPhotoInput" accept="image/*">
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label for="farmerName">Full Name</label>
+                <input type="text" id="farmerName" placeholder="Enter your name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="farmerMobile">Mobile Number</label>
+                <input type="tel" id="farmerMobile" placeholder="+91 XXXXX XXXXX" required>
+              </div>
+
+              <div class="form-group">
+                <label for="farmerLocation">Location</label>
+                <input type="text" id="farmerLocation" placeholder="Village, District, State" required>
+              </div>
+
+              <button type="submit" class="btn btn-green">Create Profile</button>
+              <div id="farmerMsg" class="notice-msg" style="display:none;"></div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Profile Preview</h3>
+            <div class="profile-preview-card">
+              <div class="preview-avatar" id="farmerPreviewAvatar">F</div>
+              <div>
+                <h4 id="previewFarmerName" style="font-size: 18px; color: #144a32;">Farmer Name</h4>
+                <p id="previewFarmerLocation" style="font-size: 14px; color: #4b5563;">Village, District, State</p>
+                <p id="previewFarmerMobile" style="font-size: 14px; color: #1f2933; margin-top: 2px;">+91 XXXXX XXXXX
+                </p>
+                <span class="verified-badge">&#10004; Verified Farmer</span>
+              </div>
+            </div>
+            <p class="note-small">Preview updates live as you fill the form. Saved profiles stay in your browser.</p>
+
+            <h4 style="margin-top: 16px; font-size: 14px; color: #144a32;">Registered Farmers</h4>
+            <div id="savedFarmersList" class="listing-stack"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Tractor Operator Profile -->
+    <section id="tractor" class="section app-panel" style="display:none;">
+      <div class="container">
+        <div class="section-header">
+
+          <h2>Register Your Tractor and Services</h2>
+          <p>Tractor operators can list their machine, equipment, and hourly rate so nearby farmers can book easily.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Tractor Operator Registration</h3>
+            <form id="tractorForm">
+              <div class="photo-upload">
+                <div class="photo-circle" id="tractorThumb">Photo</div>
+                <label class="file-btn">
+                  + Add Photo
+                  <input type="file" id="tractorPhotoInput" accept="image/*">
+                </label>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="operatorName">Operator Name</label>
+                  <input type="text" id="operatorName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                  <label for="operatorLocation">Location</label>
+                  <input type="text" id="operatorLocation" placeholder="Village, District" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="tractorDetails">Tractor Details</label>
+                <input type="text" id="tractorDetails" placeholder="Make, model, HP (e.g. Mahindra 575 DI, 45 HP)"
+                  required>
+              </div>
+
+              <div class="form-group">
+                <label>Equipment Available</label>
+                <div class="checkbox-grid" id="equipmentCheckboxes">
+                  <label class="check-item"><input type="checkbox" value="Plough" checked> Plough</label>
+                  <label class="check-item"><input type="checkbox" value="Rotavator" checked> Rotavator</label>
+                  <label class="check-item"><input type="checkbox" value="Cultivator"> Cultivator</label>
+                  <label class="check-item"><input type="checkbox" value="Seed drill"> Seed drill</label>
+                  <label class="check-item"><input type="checkbox" value="Sprayer"> Sprayer</label>
+                  <label class="check-item"><input type="checkbox" value="Trailer"> Trailer</label>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="tractorCharge">Charge per Hour (&#8377;)</label>
+                  <input type="number" id="tractorCharge" placeholder="e.g. 800" min="100" required>
+                </div>
+                <div class="form-group">
+                  <label for="operatorMobile">Mobile Number</label>
+                  <input type="tel" id="operatorMobile" placeholder="+91 XXXXX XXXXX" required>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-green">Register</button>
+              <div id="tractorMsg" class="notice-msg" style="display:none;"></div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Available Tractor Operators &amp; Equipment</h3>
+            <div class="chip-list">
+              <span class="chip">&#10004; Plough</span>
+              <span class="chip">&#10004; Rotavator</span>
+              <span class="chip">&#10004; Cultivator</span>
+              <span class="chip">&#10004; Seed drill</span>
+              <span class="chip">&#10004; Sprayer</span>
+              <span class="chip">&#10004; Trailer</span>
+            </div>
+
+            <div class="form-group">
+              <label for="tractorFilter">Filter by Equipment</label>
+              <select id="tractorFilter">
+                <option value="All">All Equipment</option>
+                <option value="Plough">Plough</option>
+                <option value="Rotavator">Rotavator</option>
+                <option value="Cultivator">Cultivator</option>
+                <option value="Seed drill">Seed drill</option>
+                <option value="Sprayer">Sprayer</option>
+                <option value="Trailer">Trailer</option>
+              </select>
+            </div>
+
+            <div id="tractorList" class="listing-stack"></div>
+            <div id="tractorBookingMsg" class="notice-msg" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Soil Profile -->
+    <section id="soil" class="section app-panel" style="display:none;">
+      <div class="container">
+        <div class="section-header">
+
+          <h2>Know Your Soil Before You Sow</h2>
+          <p>Enter your soil test values to see whether pH and NPK nutrients are ideal or need fertilizer adjustments.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Soil Details</h3>
+            <form id="soilForm">
+              <div class="form-group">
+                <label for="soilType">Soil Type</label>
+                <select id="soilType">
+                  <option value="Red loam" selected>Red loam</option>
+                  <option value="Black soil">Black soil</option>
+                  <option value="Alluvial">Alluvial</option>
+                  <option value="Sandy">Sandy</option>
+                  <option value="Clay">Clay</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="soilPh">pH Level</label>
+                <input type="number" id="soilPh" step="0.1" min="3" max="11" value="6.5" placeholder="e.g. 6.5">
+              </div>
+
+              <div class="form-group">
+                <label>Minerals Present (NPK Levels)</label>
+                <div class="form-row">
+                  <div>
+                    <label for="soilN" style="font-weight:500; font-size:12px;">Nitrogen (N)</label>
+                    <select id="soilN">
+                      <option value="Low">Low</option>
+                      <option value="Medium" selected>Medium</option>
+                      <option value="High">High</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="soilP" style="font-weight:500; font-size:12px;">Phosphorus (P)</label>
+                    <select id="soilP">
+                      <option value="Low" selected>Low</option>
+                      <option value="Medium">Medium</option>
+                      <option value="High">High</option>
+                    </select>
+                  </div>
+                </div>
+                <div style="margin-top: 10px;">
+                  <label for="soilK" style="font-weight:500; font-size:12px;">Potassium (K)</label>
+                  <select id="soilK">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High" selected>High</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-green">Generate Soil Report</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Sample Soil Report</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>Value</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="soilReportBody">
+                <!-- Filled by JS -->
+              </tbody>
+            </table>
+
+            <div class="ph-scale">
+              <strong>pH Scale Reference:</strong>
+              <div class="ph-bar">
+                <div class="ph-acid"></div>
+                <div class="ph-ideal"></div>
+                <div class="ph-alkaline"></div>
+              </div>
+              <p>Below 6: <strong>Acidic</strong> &nbsp;|&nbsp; 6 to 7.5: <strong>Ideal</strong> &nbsp;|&nbsp; Above
+                7.5: <strong>Alkaline</strong></p>
+              <p id="soilAdviceText" style="margin-top: 6px; color: #144a32; font-weight: 600;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Cultivation Calendar Template -->
+    <section id="calendar" class="section app-panel" style="display:none;">
+      <div class="container">
+        <div class="section-header">
+
+          <h2>Sowing to Harvest, With the Right Steps for Each Stage</h2>
+          <p>Pick a month to see suitable crops and follow the 5 growth-period stages from land preparation to harvest.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Pick a Month to See Suitable Crops</h3>
+          <div class="month-grid" id="monthGrid"></div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Crop</th>
+                <th>Season</th>
+                <th>Sowing</th>
+                <th>Harvest</th>
+                <th>Duration</th>
+              </tr>
+            </thead>
+            <tbody id="calendarCropBody">
+              <!-- Filled by JS -->
+            </tbody>
+          </table>
+
+          <h3 style="margin-top: 22px;">Growth-Period Procedure (Click any stage for tips)</h3>
+          <div class="stage-steps" id="stageSteps">
+            <!-- Filled by JS -->
+          </div>
+          <div id="stageTipBox" class="stage-tip-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Crop Selection & Disease Help -->
+    <section id="disease" class="section app-panel" style="display:none;">
+      <div class="container">
+        <div class="section-header">
+
+          <h2>Identify the Problem, Get the Solution</h2>
+          <p>Select a crop to view popular varieties, common diseases, and test a leaf photo for quick guidance.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Select a Crop &amp; Common Diseases</h3>
+            <div class="form-group">
+              <label for="cropSelect">Crop</label>
+              <select id="cropSelect">
+                <option value="Paddy" selected>Paddy</option>
+                <option value="Sugarcane">Sugarcane</option>
+                <option value="Groundnut">Groundnut</option>
+                <option value="Cotton">Cotton</option>
+                <option value="Maize">Maize</option>
+                <option value="Tomato">Tomato (Vegetable)</option>
+                <option value="Onion">Onion (Vegetable)</option>
+                <option value="Brinjal">Brinjal (Vegetable)</option>
+                <option value="Chilli">Chilli (Vegetable)</option>
+                <option value="Okra">Okra (Vegetable)</option>
+              </select>
+            </div>
+
+            <div class="veg-strip">
+              <strong>Vegetable category:</strong>
+              <button type="button" class="veg-pill" data-crop="Tomato">Tomato</button>
+              <button type="button" class="veg-pill" data-crop="Onion">Onion</button>
+              <button type="button" class="veg-pill" data-crop="Brinjal">Brinjal</button>
+              <button type="button" class="veg-pill" data-crop="Chilli">Chilli</button>
+              <button type="button" class="veg-pill" data-crop="Okra">Okra</button>
+            </div>
+
+            <p style="font-size: 13px; font-weight: 600;">Popular Types / Varieties:</p>
+            <div id="cropVarieties" class="chip-list"></div>
+
+            <h4 style="font-size: 15px; color: #144a32; margin-top: 10px;">Common Diseases &amp; Solutions</h4>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Disease</th>
+                  <th>Solution</th>
+                </tr>
+              </thead>
+              <tbody id="diseaseTableBody">
+                <!-- Filled by JS -->
+              </tbody>
+            </table>
+            <p class="note-small">* Sample crop database values. Use chemicals only as advised by agri experts.</p>
+          </div>
+
+          <div class="card">
+            <h3>Photo Analysis (Leaf Check)</h3>
+            <div class="leaf-preview-box">
+              <p style="font-size: 14px; color: #374151; margin-bottom: 10px;">Upload a leaf photo here to check
+                symptoms</p>
+              <label class="file-btn">
+                Upload Leaf Photo
+                <input type="file" id="leafPhotoInput" accept="image/*">
+              </label>
+              <div id="leafImageWrap"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="leafSymptom">Visible Leaf Symptom (optional helper)</label>
+              <select id="leafSymptom">
+                <option value="auto">Detect automatically from selected crop</option>
+                <option value="spots">Brown / dark spots on leaves</option>
+                <option value="yellow">Yellowing or dried leaf tips (blight)</option>
+                <option value="diamond">Diamond-shaped grey lesions (blast)</option>
+              </select>
+            </div>
+
+            <button type="button" id="analyseLeafBtn" class="btn btn-green">Analyse</button>
+
+            <div id="leafResultBox" class="result-box" style="display:none;"></div>
+            <p class="note-small">Note: Use pesticides or fungicides only as advised by certified agri experts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8: Harvesting Workers -->
+    <section id="harvesters" class="section app-panel" style="display:none;">
+      <div class="container">
+        <div class="section-header">
+          <h2>Hand Harvest Teams Matched to the Crop</h2>
+          <p>Harvesters and team leaders register their skills and team size so farmers get trained workers on time.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Harvester Registration</h3>
+            <form id="harvesterForm">
+              <div class="photo-upload">
+                <div class="photo-circle" id="harvesterThumb">Photo</div>
+                <label class="file-btn">
+                  + Add Photo
+                  <input type="file" id="harvesterPhotoInput" accept="image/*">
+                </label>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="harvesterName">Name</label>
+                  <input type="text" id="harvesterName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                  <label for="harvesterRole">Role</label>
+                  <select id="harvesterRole">
+                    <option value="Team leader">Team leader</option>
+                    <option value="Worker">Worker</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="harvesterCrops">Crops Skilled In</label>
+                  <input type="text" id="harvesterCrops" placeholder="Paddy, sugarcane, ..." required>
+                </div>
+                <div class="form-group">
+                  <label for="harvesterSize">Team Size</label>
+                  <input type="number" id="harvesterSize" placeholder="e.g. 10" min="1" required>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-green">Register</button>
+              <div id="harvesterMsg" class="notice-msg" style="display:none;"></div>
+            </form>
+
+            <h4 style="margin-top: 18px; font-size: 15px; color: #144a32;">Registered Harvest Teams</h4>
+            <div id="harvesterList" class="listing-stack"></div>
+          </div>
+
+          <div class="card">
+            <h3>How It Works</h3>
+            <ul class="step-list">
+              <li><span class="step-num">1</span><span>Farmer posts the crop and harvest date</span></li>
+              <li><span class="step-num">2</span><span>Team leader sees matching jobs</span></li>
+              <li><span class="step-num">3</span><span>Leader accepts and brings the team</span></li>
+              <li><span class="step-num">4</span><span>Team harvests and farmer pays through the platform</span></li>
+            </ul>
+
+            <h4 style="font-size: 15px; color: #144a32; margin-bottom: 10px;">Post a Harvest Job (For Farmers)</h4>
+            <form id="harvestJobForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="jobCrop">Crop</label>
+                  <input type="text" id="jobCrop" placeholder="e.g. Paddy (Ponni)" required>
+                </div>
+                <div class="form-group">
+                  <label for="jobDate">Harvest Date</label>
+                  <input type="date" id="jobDate" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="jobLocation">Village / Acres</label>
+                <input type="text" id="jobLocation" placeholder="e.g. Thanjavur, 4 acres" required>
+              </div>
+              <button type="submit" class="btn btn-gold btn-sm">Post Harvest Job</button>
+            </form>
+
+            <h4 style="font-size: 14px; color: #144a32; margin-top: 16px;">Open Harvest Jobs</h4>
+            <div id="harvestJobsList" class="listing-stack"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Farmer and Broker Connection -->
+    <section id="brokers" class="section app-panel" style="display:none;">
+      <div class="container">
+        <div class="section-header">
+
+          <h2>Sell to a Trusted Buyer</h2>
+          <p>Farmers rate every deal, check on-time payment history, and negotiate fair prices openly.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Broker / Buyer Profile</h3>
+            <div class="broker-header">
+              <div class="preview-avatar" style="width:64px; height:64px; font-size:20px;">RK</div>
+              <div>
+                <h4 id="brokerTitle" style="font-size:17px; color:#144a32;">Ramasamy Traders (Broker)</h4>
+                <p style="font-size:14px;"><span id="brokerStars" class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;
+                    4.2</span> (<span id="brokerDealsCount">86</span> deals)</p>
+                <span class="verified-badge">&#10004; Verified buyer</span>
+              </div>
+            </div>
+
+            <div class="tracking-box">
+              <p><strong>Live location of broker:</strong> <span id="brokerLocation">Pollachi Mandi Yard (4.2 km
+                  away)</span></p>
+              <p style="margin-top:4px;"><strong>Rating history:</strong> Deals <span id="brokerDealsHist">86</span>
+                &nbsp;|&nbsp; On-time payment <span id="brokerOnTime">95%</span></p>
+              <p class="note-small" style="margin-top:6px;">Farmers rate every deal, so you sell to a trusted buyer.</p>
+            </div>
+
+            <div style="margin-top: 14px;">
+              <label style="font-size: 13px; font-weight: 600;">Switch Verified Buyer:</label>
+              <select id="brokerSelect"
+                style="width:100%; padding:8px; margin-top:5px; border:1px solid #bcc5b8; border-radius:5px;">
+                <option value="0">Ramasamy Traders — Pollachi (4.2 ★ | 86 deals)</option>
+                <option value="1">Kaveri Agro Buyers — Thanjavur (4.6 ★ | 114 deals)</option>
+                <option value="2">Madurai Direct Mart — Madurai (4.4 ★ | 63 deals)</option>
+              </select>
+            </div>
+
+            <div style="margin-top: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span style="font-size: 13px; font-weight: 600;">Rate this buyer:</span>
+              <button type="button" class="btn btn-outline btn-sm rate-btn" data-rating="5">5 &#9733;</button>
+              <button type="button" class="btn btn-outline btn-sm rate-btn" data-rating="4">4 &#9733;</button>
+              <button type="button" class="btn btn-outline btn-sm rate-btn" data-rating="3">3 &#9733;</button>
+            </div>
+            <div id="ratingMsg" class="notice-msg" style="display:none;"></div>
+          </div>
+
+          <div class="card">
+            <h3>Deal Negotiation &amp; Confirmation</h3>
+            <ul class="step-list">
+              <li><span class="step-num">1</span><span>Broker bids a price</span></li>
+              <li><span class="step-num">2</span><span>Farmer counters with a final price</span></li>
+              <li><span class="step-num">3</span><span>Both agree and deal is confirmed</span></li>
+            </ul>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Crop</th>
+                  <th>Quantity</th>
+                  <th>Buyer bid</th>
+                  <th>Farmer final</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td id="dealCropCell">Paddy</td>
+                  <td id="dealQtyCell">20 quintal</td>
+                  <td id="dealBidCell">&#8377;2,150 / q</td>
+                  <td id="dealCounterCell">&#8377;2,200 / q</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="form-row" style="margin-top: 14px;">
+              <div class="form-group">
+                <label for="dealCrop">Crop</label>
+                <input type="text" id="dealCrop" value="Paddy">
+              </div>
+              <div class="form-group">
+                <label for="dealQty">Quantity (quintal)</label>
+                <input type="number" id="dealQty" value="20" min="1">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="buyerBid">Buyer Bid (&#8377; / q)</label>
+                <input type="number" id="buyerBid" value="2150" min="100">
+              </div>
+              <div class="form-group">
+                <label for="farmerCounter">Farmer Final Price (&#8377; / q)</label>
+                <input type="number" id="farmerCounter" value="2200" min="100">
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" id="sendCounterBtn" class="btn btn-outline">Send Counter Price</button>
+              <button type="button" id="confirmDealBtn" class="btn btn-green">Confirm Deal</button>
+            </div>
+            <div id="dealMsg" class="notice-msg" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10: Buyer Marketplace -->
+    <section id="marketplace" class="section app-panel" style="display:none;">
+      <div class="container">
+        <div class="section-header">
+
+          <h2>Choose Fresh Vegetables and Grains, Then Agree on a Fair Price</h2>
+          <p>Buyers pick the vegetables or grains they need and send an offer. Farmers can accept or counter the price.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Select Products to Buy</h3>
+
+            <h4 class="market-cat-title">VEGETABLES</h4>
+            <div class="checkbox-grid" id="marketVegGrid">
+              <label class="check-item"><input type="checkbox" value="Tomato" checked> Tomato</label>
+              <label class="check-item"><input type="checkbox" value="Onion"> Onion</label>
+              <label class="check-item"><input type="checkbox" value="Brinjal"> Brinjal</label>
+              <label class="check-item"><input type="checkbox" value="Potato"> Potato</label>
+              <label class="check-item"><input type="checkbox" value="Okra"> Okra</label>
+              <label class="check-item"><input type="checkbox" value="Green chilli"> Green chilli</label>
+              <label class="check-item"><input type="checkbox" value="Cabbage"> Cabbage</label>
+              <label class="check-item"><input type="checkbox" value="Cauliflower"> Cauliflower</label>
+              <label class="check-item"><input type="checkbox" value="Drumstick"> Drumstick</label>
+              <label class="check-item"><input type="checkbox" value="Carrot"> Carrot</label>
+            </div>
+
+            <h4 class="market-cat-title" style="margin-top: 16px;">GRAINS</h4>
+            <div class="checkbox-grid" id="marketGrainGrid">
+              <label class="check-item"><input type="checkbox" value="Paddy / Rice"> Paddy / Rice</label>
+              <label class="check-item"><input type="checkbox" value="Maize"> Maize</label>
+              <label class="check-item"><input type="checkbox" value="Wheat"> Wheat</label>
+              <label class="check-item"><input type="checkbox" value="Millets"> Millets</label>
+            </div>
+            <p class="note-small">Tick one or more products to add them into your negotiation offer.</p>
+          </div>
+
+          <div class="card">
+            <h3>Price Negotiation</h3>
+            <form id="marketplaceForm">
+              <div class="form-group">
+                <label for="marketProduct">Selected Product</label>
+                <input type="text" id="marketProduct" value="Tomato" placeholder="e.g. Tomato / Paddy" required>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="marketBuyerBid">Buyer Bid (&#8377; / kg)</label>
+                  <input type="number" id="marketBuyerBid" placeholder="Enter price" value="28" min="1" required>
+                </div>
+                <div class="form-group">
+                  <label for="marketFarmerPrice">Farmer Price (&#8377; / kg)</label>
+                  <input type="number" id="marketFarmerPrice" placeholder="Enter price" value="32" min="1" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="marketQuantity">Quantity Required</label>
+                <input type="text" id="marketQuantity" placeholder="e.g. 100 kg / 5 quintals" value="100 kg" required>
+              </div>
+
+              <button type="submit" class="btn btn-green">Send Offer</button>
+              <p class="note-small">Farmer can accept or counter any offer below.</p>
+            </form>
+
+            <h4 style="font-size: 14px; color: #144a32; margin-top: 16px;">Active Buyer Offers</h4>
+            <div id="marketOffersList" class="listing-stack"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11: Transportation -->
+    <section id="transport" class="section app-panel" style="display:none;">
+      <div class="container">
+        <div class="section-header">
+
+          <h2>Book a Driver to Move the Produce</h2>
+          <p>Verified drivers, transparent per-trip/km charges shown upfront, and clear pickup timing.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Driver Registration</h3>
+            <form id="driverForm">
+              <div class="photo-upload">
+                <div class="photo-circle" id="driverThumb">Photo</div>
+                <label class="file-btn">
+                  + Add Photo
+                  <input type="file" id="driverPhotoInput" accept="image/*">
+                </label>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="driverName">Driver Name</label>
+                  <input type="text" id="driverName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                  <label for="transportName">Transport Name</label>
+                  <input type="text" id="transportName" placeholder="e.g. Mini truck" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="driverDetails">Driver Details</label>
+                  <input type="text" id="driverDetails" placeholder="Licence no., mobile" required>
+                </div>
+                <div class="form-group">
+                  <label for="vehicleDetails">Vehicle Details</label>
+                  <input type="text" id="vehicleDetails" placeholder="Reg. number, type" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="vehicleCapacity">Capacity of Vehicle</label>
+                  <input type="text" id="vehicleCapacity" placeholder="e.g. 2 tons" required>
+                </div>
+                <div class="form-group">
+                  <label for="driverCharge">Charge (&#8377; per km)</label>
+                  <input type="number" id="driverCharge" placeholder="e.g. 35" min="10" required>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-green">Register Driver</button>
+              <div id="driverRegMsg" class="notice-msg" style="display:none;"></div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Booking &amp; Tracking</h3>
+            <div class="form-group">
+              <label for="driverSelect">Choose Available Driver</label>
+              <select id="driverSelect"></select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pickupTime">Pickup Time Given by Buyer</label>
+                <input type="text" id="pickupTime" value="6:00 AM, tomorrow">
+              </div>
+              <div class="form-group">
+                <label for="tripDistance">Estimated Distance (km)</label>
+                <input type="number" id="tripDistance" value="18" min="1">
+              </div>
+            </div>
+
+            <div class="tracking-box">
+              <p><strong>Live driver location:</strong> <span id="liveDriverLocation">Near Town Market (3.5 km
+                  away)</span></p>
+              <div class="route-bar">
+                <span>Driver Point</span>
+                <span>--- 3.5 km ---&gt;</span>
+                <span>Farm Pickup</span>
+                <span>--- <span id="routeDistLabel">18</span> km ---&gt;</span>
+                <span>Buyer Mandi</span>
+              </div>
+              <p><strong>Driver charge shown before confirming:</strong> <span id="fareEstimate"
+                  style="font-size:16px; color:#144a32; font-weight:700;">&#8377;630</span></p>
+            </div>
+
+            <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" id="refreshLocationBtn" class="btn btn-outline btn-sm">Update Live Location</button>
+              <button type="button" id="confirmTransportBtn" class="btn btn-green">Confirm Transport Booking</button>
+            </div>
+            <div id="transportBookMsg" class="notice-msg" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p><strong>Pasumai Payanam</strong> — From ploughing to selling, one platform for every farmer.</p>
+      </div>
+    </footer>
+
+  </div><!-- end #mainApp -->
+
+  <script src="script.js"></script>
+</body>
+
+</html>

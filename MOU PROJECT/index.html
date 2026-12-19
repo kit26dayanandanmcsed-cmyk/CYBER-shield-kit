@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberShield | AI-Assisted Website Threat Detection & Secure Browsing</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-wrapper">
+        <div class="brand-logo-icon">🛡️</div>
+        <div>
+          <div class="brand-title">Cyber<span>Shield</span></div>
+
+        </div>
+      </div>
+
+      <nav class="header-nav">
+        <button class="nav-link active" data-tab="scanner">
+          <span>🔍</span> Threat Scanner
+        </button>
+        <button class="nav-link" data-tab="sandbox">
+          <span>🧪</span> SafeView Sandbox
+        </button>
+        <button class="nav-link" data-tab="history">
+          <span>📊</span> Scan History
+        </button>
+        <button class="nav-link" data-tab="radar">
+          <span>📡</span> Threat Radar
+        </button>
+      </nav>
+
+      <div class="header-meta">
+        <div class="system-status-indicator" id="system-status">
+          <span class="status-dot"></span> AI Protection Active
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-wrapper">
+
+    <!-- ==================== TAB 1: THREAT SCANNER ==================== -->
+    <section id="tab-scanner" class="tab-pane active">
+      <!-- Hero -->
+      <div class="hero-card">
+        <div class="hero-badge">
+          <span>⚡</span> Next-Gen Threat Detection & Isolated Web Inspection
+        </div>
+        <h1 class="hero-title">Protect Yourself from Malicious Websites & Phishing</h1>
+        <p class="hero-desc">
+          Scan any website link before opening it. CyberShield classifies threats into Low, Medium, and High risks,
+          protecting your passwords, photos, and personal data with automated isolated browsing.
+        </p>
+
+        <!-- Scanner Console -->
+        <div class="scanner-console">
+          <div class="input-group">
+            <div class="url-input-wrapper">
+              <span class="url-icon">🌐</span>
+              <input type="text" id="url-input" class="scanner-input"
+                placeholder="Enter or paste website URL (e.g. https://example.com)..." autocomplete="off"
+                spellcheck="false" />
+            </div>
+            <button id="btn-scan" class="btn-scan">
+              <span>⚡</span> Scan Website
+            </button>
+          </div>
+
+          <!-- Quick Test Presets -->
+          <div class="presets-container">
+            <span class="presets-label">Test Samples:</span>
+            <button class="btn-preset" onclick="CyberShield.setPreset('https://wikipedia.org')">
+              <span class="preset-dot dot-green"></span> Wikipedia (Safe)
+            </button>
+            <button class="btn-preset" onclick="CyberShield.setPreset('https://promo-portal-deals.biz/claim')">
+              <span class="preset-dot dot-yellow"></span> Promo Portal (Medium Risk)
+            </button>
+            <button class="btn-preset"
+              onclick="CyberShield.setPreset('http://secure-login-bank-account-update.xyz/verify')">
+              <span class="preset-dot dot-red"></span> Bank Scam (High Risk)
+            </button>
+            <button class="btn-preset" onclick="CyberShield.setPreset('http://192.168.1.150/free-giftcard')">
+              <span class="preset-dot dot-red"></span> Direct IP Phish (High Risk)
+            </button>
+            <button class="btn-preset" onclick="CyberShield.setPreset('http://apple-support-verify-payment.top/login')">
+              <span class="preset-dot dot-red"></span> Brand Spoof (High Risk)
+            </button>
+          </div>
+        </div>
+
+        <!-- Scanning HUD Progress Bar -->
+        <div id="scanning-hud" class="scanning-hud">
+          <div class="hud-header">
+            <div class="hud-title">
+              <div class="hud-spinner"></div>
+              <span>CyberShield Threat Analysis in Progress...</span>
+            </div>
+            <span style="font-size: 0.8rem; color: var(--text-dim); font-family: var(--font-mono);">HEURISTIC ENGINE
+              v2.4</span>
+          </div>
+          <div class="scan-steps-list">
+            <div id="step-1" class="scan-step-item">
+              <span class="step-icon">○</span>
+              <span class="step-text">Validating URL syntax & scheme encryption...</span>
+            </div>
+            <div id="step-2" class="scan-step-item">
+              <span class="step-icon">○</span>
+              <span class="step-text">Analyzing domain structure & entropy (DGA detection)...</span>
+            </div>
+            <div id="step-3" class="scan-step-item">
+              <span class="step-icon">○</span>
+              <span class="step-text">Checking top-level domain abuse & known blacklists...</span>
+            </div>
+            <div id="step-4" class="scan-step-item">
+              <span class="step-icon">○</span>
+              <span class="step-text">Evaluating brand spoofing & credential harvesting traps...</span>
+            </div>
+            <div id="step-5" class="scan-step-item">
+              <span class="step-icon">○</span>
+              <span class="step-text">Synthesizing threat classification matrix...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Risk Result Card -->
+        <div id="result-container" class="result-container">
+          <div id="result-card" class="result-card">
+            <!-- Header -->
+            <div class="result-header">
+              <div style="display: flex; align-items: center; gap: 1.25rem;">
+                <div id="res-risk-badge" class="risk-badge">
+                  LOW RISK
+                </div>
+                <div class="result-domain-meta">
+                  <div id="res-domain" class="result-target-domain">example.com</div>
+                  <div id="res-url" class="result-target-url">https://example.com</div>
+                </div>
+              </div>
+
+              <div class="score-meter-box">
+                <div id="res-score" class="score-number">98%</div>
+                <div class="score-details">
+                  <span>Safety</span>
+                  <span>Rating</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Body -->
+            <div class="result-body">
+              <!-- User explanation banner -->
+              <div id="res-notice-box" class="user-notice-box notice-low">
+                <div id="res-notice-title" class="notice-title">
+                  Security Assessment
+                </div>
+                <div id="res-notice-text" class="notice-text">
+                  This website appears safe based on our threat intelligence.
+                </div>
+              </div>
+
+              <!-- Technical Breakdown -->
+              <div class="threat-breakdown-grid">
+                <div class="metric-card">
+                  <div class="metric-label">Protocol Security</div>
+                  <div id="res-protocol" class="metric-value">HTTPS (Secure)</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-label">Threat Classification</div>
+                  <div id="res-threat-type" class="metric-value">Verified Safe Entity</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-label">App Protection Action</div>
+                  <div id="res-action-status" class="metric-value">ALLOWED</div>
+                </div>
+              </div>
+
+              <!-- Risk Factors Details -->
+              <div class="factors-list">
+                <div class="factors-title">
+                  <span>🔎</span> Detected Risk Factors & Diagnostics:
+                </div>
+                <ul id="res-factors-ul" class="factors-ul">
+                  <li><span class="factor-bullet">▸</span> <span>No active malicious signatures detected.</span></li>
+                </ul>
+              </div>
+
+              <!-- Action Buttons -->
+              <div id="res-actions" class="result-actions">
+                <!-- Dynamically populated based on risk level -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== TAB 2: ISOLATED BROWSING SANDBOX (SafeView) ==================== -->
+    <section id="tab-sandbox" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🧪 CyberShield SafeView — Isolated Browsing Sandbox</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Inspect suspicious or untrusted links in a quarantined remote session without risking malware, keyloggers,
+            or data theft.
+          </p>
+        </div>
+        <button id="btn-clear-session" class="btn-clear-session">
+          <span>🧹</span> Clear Session & Purge Cache
+        </button>
+      </div>
+
+      <div class="sandbox-container">
+        <div class="sandbox-frame-card">
+          <!-- Browser Top Chrome -->
+          <div class="sandbox-browser-topbar">
+            <div class="browser-controls">
+              <div class="window-dots">
+                <span class="w-dot w-red"></span>
+                <span class="w-dot w-yellow"></span>
+                <span class="w-dot w-green"></span>
+              </div>
+            </div>
+
+            <div class="sandbox-address-bar">
+              <span>🔒</span>
+              <span id="sandbox-url-display">https://demo-quarantine-inspection.internal</span>
+              <span id="sandbox-status-tag" class="sandbox-tag">EPHEMERAL SANDBOX</span>
+            </div>
+
+            <div class="sandbox-topbar-actions">
+              <span style="font-size: 0.78rem; color: #000000; font-family: var(--font-mono); font-weight: 700;">
+                SESSION: <strong id="sandbox-session-id" style="background: #000000; color: #ffde00; padding: 2px 6px;">CS-IDLE</strong>
+              </span>
+            </div>
+          </div>
+
+          <!-- Quarantine Security Strip -->
+          <div class="sandbox-shield-banner">
+            <div class="shield-features-strip">
+              <div class="shield-feature-item">
+                <span class="feature-no">✕</span> JavaScript Execution: <strong>BLOCKED</strong>
+              </div>
+              <div class="shield-feature-item">
+                <span class="feature-no">✕</span> Cookie / Storage Access: <strong>BLOCKED</strong>
+              </div>
+              <div class="shield-feature-item">
+                <span class="feature-no">✕</span> Drive-by File Downloads: <strong>DISARMED</strong>
+              </div>
+              <div class="shield-feature-item">
+                <span class="feature-ok">✓</span> Real IP & Cookies: <strong>SHIELDED</strong>
+              </div>
+            </div>
+            <div style="color: #000000; font-weight: 800; background: #ffffff; border: 2px solid #000000; padding: 2px 8px;">
+              Zero Risk to Host OS
+            </div>
+          </div>
+
+          <!-- Sandboxed Viewport -->
+          <div id="sandbox-viewport" class="sandbox-viewport">
+            <div
+              style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #ffffff; color: #000000; padding: 2rem; text-align: center;">
+              <div style="font-size: 3rem; margin-bottom: 1rem;">🛡️</div>
+              <h3 style="color: #000000; font-size: 1.4rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem;">Isolated Browsing Environment Ready
+              </h3>
+              <p style="max-width: 520px; font-size: 0.92rem; font-weight: 500; line-height: 1.6; margin-bottom: 1.5rem; color: #27272a;">
+                When you encounter a suspicious or high-risk link, launch it here. CyberShield will isolate the site
+                inside a secured container, preventing malicious scripts from accessing your passwords, webcam, files,
+                or payment details.
+              </p>
+              <button class="btn-scan"
+                onclick="CyberShield.launchSandbox('http://secure-login-bank-account-update.xyz/verify')">
+                <span>⚡</span> Test Sandbox with Phishing Link
+              </button>
+            </div>
+          </div>
+
+          <!-- Sandbox Technical Diagnostics -->
+          <div class="sandbox-diagnostics">
+            <div>
+              <div
+                style="font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; margin-bottom: 0.5rem;">
+                Quarantine Response Headers
+              </div>
+              <pre id="sandbox-headers-pre" class="sandbox-headers-viewer">Server: CyberShield-Quarantine-Host/2.1
+Content-Security-Policy: default-src 'none'; sandbox allow-same-origin; script-src 'none';
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Strict-Transport-Security: max-age=31536000
+CyberShield-Quarantine: ACTIVE</pre>
+            </div>
+            <div>
+              <div
+                style="font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; margin-bottom: 0.5rem;">
+                Protection Mechanism
+              </div>
+              <p style="font-size: 0.85rem; color: #000000; font-weight: 500; line-height: 1.6;">
+                The CyberShield Isolated Browser leverages isolated headless rendering with strict
+                Content-Security-Policy rules. Every page asset is fetched through a sanitizing proxy where inline event
+                handlers and malicious executable payloads are stripped prior to rendering. When finished, clicking
+                <strong>Clear Session</strong> permanently purges all cached assets and ephemeral cookies.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== TAB 3: SCAN HISTORY & DATABASE ==================== -->
+    <section id="tab-history" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">📊 Threat Scan History & Audit Logs</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Real-time audit log of scanned URLs recorded in the CyberShield SQLite security database.
+          </p>
+        </div>
+        <button id="btn-clear-history" class="btn-secondary"
+          style="background: #ffe4e6; color: #000000;">
+          <span>🗑️</span> Clear Scan Database
+        </button>
+      </div>
+
+      <div class="history-card">
+        <div class="table-toolbar">
+          <div class="filter-pills">
+            <button class="btn-filter active" data-filter="all">All Records</button>
+            <button class="btn-filter" data-filter="high">High Risk Only</button>
+            <button class="btn-filter" data-filter="medium">Medium Risk</button>
+            <button class="btn-filter" data-filter="low">Safe Sites</button>
+          </div>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Target Domain / URL</th>
+                <th>Risk Level</th>
+                <th>Safety Score</th>
+                <th>Threat Pattern</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== TAB 4: THREAT RADAR & INSIGHTS ==================== -->
+    <section id="tab-radar" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">📡 Threat Radar & Security Intelligence</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Learn how attackers craft harmful websites and how CyberShield protects ordinary users.
+          </p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-card-icon">🎣</div>
+            <div class="info-card-title">Phishing & Credential Theft</div>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6;">
+            Fraudulent websites clone banking, social media, or email login pages to harvest passwords and OTPs.
+            CyberShield scans for keyword patterns like <code style="background: #ffde00; padding: 1px 4px; border: 1px solid #000; font-weight: 700;">secure-login</code> and
+            typosquatting brand names.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-card-icon">🔀</div>
+            <div class="info-card-title">Harmful Redirects & Adware</div>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6;">
+            Users clicking on innocent-looking links are bounced through multiple hidden redirection servers before
+            landing on malware landing pages. Our scanner traces excessive URL query parameters and nested domains.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-card-icon">💾</div>
+            <div class="info-card-title">Drive-By Malware Downloads</div>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6;">
+            Malicious scripts automatically trigger file downloads (trojans, ransomware, info-stealers) without user
+            confirmation. CyberShield SafeView disarms download triggers and completely blocks JavaScript execution.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-card-icon">🌐</div>
+            <div class="info-card-title">High-Abuse Disposable TLDs</div>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6;">
+            Scammers frequently register cheap disposable domains ending in <code
+              style="background: #ff9100; padding: 1px 4px; border: 1px solid #000; font-weight: 700;">.xyz</code>, <code style="background: #ff9100; padding: 1px 4px; border: 1px solid #000; font-weight: 700;">.top</code>, or raw IP
+            addresses. CyberShield assigns elevated risk points to non-reputable TLDs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== TAB 5: HACKATHON & ARCHITECTURE ==================== -->
+    <section id="tab-about" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🏛️ Hackathon 5.0 Project Overview & Architecture</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Official project documentation and system design for International Hackathon 5.0.
+          </p>
+        </div>
+      </div>
+
+      <!-- Project Credentials Card -->
+      <div class="info-card" style="margin-bottom: 2rem;">
+        <div
+          style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1.5rem;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+              <span style="font-size: 1.5rem;">🏆</span>
+              <h3 style="font-size: 1.3rem; color: #fff;">International Hackathon 5.0</h3>
+            </div>
+            <p style="color: var(--accent-cyan); font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem;">
+              Organized by Kalaignar Karunanidhi Institute Of Technology (KIT), Coimbatore & ECLearnix EdTech LLC,
+              Wyoming, USA
+            </p>
+            <p style="color: var(--text-muted); font-size: 0.88rem;">
+              Domain: <strong>Open Challenge Solutions</strong>
+            </p>
+          </div>
+
+          <div
+            style="background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-color); padding: 1rem 1.5rem; border-radius: 10px;">
+            <div style="font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700;">Team
+              Details</div>
+            <div style="font-size: 1.1rem; font-weight: 800; color: #fff; margin-top: 0.2rem;">Idea Bytes</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">Team Leader: <strong>Abishek
+                v</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flowchart / Working Process Visualizer (Slide 5 & 6) -->
+      <div class="flowchart-wrapper">
+        <h3
+          style="color: #fff; font-size: 1.15rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+          <span>⚙️</span> System Architecture & Working Process
+        </h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.75rem;">
+          Flowchart mapping user input through URL validation, reputation checking, AI risk classification, and isolated
+          browsing.
+        </p>
+
+        <div class="flow-step-flex">
+          <div class="flow-node">
+            <div style="font-size: 1.5rem; margin-bottom: 0.3rem;">👤</div>
+            <div style="font-weight: 700; color: #fff; font-size: 0.9rem;">1. User</div>
+            <div style="font-size: 0.75rem; color: var(--text-dim);">Enters website URL</div>
+          </div>
+
+          <div class="flow-arrow">➔</div>
+
+          <div class="flow-node">
+            <div style="font-size: 1.5rem; margin-bottom: 0.3rem;">🔍</div>
+            <div style="font-weight: 700; color: #fff; font-size: 0.9rem;">2. URL Validation</div>
+            <div style="font-size: 0.75rem; color: var(--text-dim);">Syntax & protocol check</div>
+          </div>
+
+          <div class="flow-arrow">➔</div>
+
+          <div class="flow-node">
+            <div style="font-size: 1.5rem; margin-bottom: 0.3rem;">🛡️</div>
+            <div style="font-weight: 700; color: #fff; font-size: 0.9rem;">3. Threat Intelligence</div>
+            <div style="font-size: 0.75rem; color: var(--text-dim);">Reputation & Heuristics</div>
+          </div>
+
+          <div class="flow-arrow">➔</div>
+
+          <div class="flow-node">
+            <div style="font-size: 1.5rem; margin-bottom: 0.3rem;">🧠</div>
+            <div style="font-weight: 700; color: #fff; font-size: 0.9rem;">4. Risk Analysis</div>
+            <div style="font-size: 0.75rem; color: var(--text-dim);">Classification Matrix</div>
+          </div>
+
+          <div class="flow-arrow">➔</div>
+
+          <div class="flow-node" style="border-color: var(--accent-cyan); background: rgba(6, 182, 212, 0.1);">
+            <div style="font-size: 1.5rem; margin-bottom: 0.3rem;">🚦</div>
+            <div style="font-weight: 700; color: var(--accent-cyan); font-size: 0.9rem;">5. Classification</div>
+            <div style="font-size: 0.75rem; color: #cbd5e1;">Low / Med / High</div>
+          </div>
+
+          <div class="flow-arrow">➔</div>
+
+          <div class="flow-node" style="border-color: var(--risk-high); background: rgba(239, 68, 68, 0.1);">
+            <div style="font-size: 1.5rem; margin-bottom: 0.3rem;">🧪</div>
+            <div style="font-weight: 700; color: #fca5a5; font-size: 0.9rem;">6. Safe Sandbox</div>
+            <div style="font-size: 0.75rem; color: #cbd5e1;">Isolated Browsing</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Novelty & Technical Feasibility Grid -->
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-card-icon">💡</div>
+            <div class="info-card-title">Key Innovation & Novelty</div>
+          </div>
+          <ul style="padding-left: 20px; color: var(--text-muted); font-size: 0.88rem; line-height: 1.8;">
+            <li>Combines threat reputation scoring with an automated restricted inspection sandbox.</li>
+            <li>Plain-English security warnings easy for non-technical users to grasp.</li>
+            <li>High-risk websites are restricted from direct access to protect personal data.</li>
+            <li>Ephemeral inspection sessions that leave zero traces on client devices.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-card-icon">💻</div>
+            <div class="info-card-title">Technology Stack</div>
+          </div>
+          <ul style="padding-left: 20px; color: var(--text-muted); font-size: 0.88rem; line-height: 1.8;">
+            <li><strong>Frontend:</strong> HTML5, CSS3 Glassmorphism, Vanilla JavaScript (Fast & Reactive).</li>
+            <li><strong>Backend:</strong> Python Flask & Standalone Python HTTP Server.</li>
+            <li><strong>Database:</strong> SQLite persistent scan history & reputation cache.</li>
+            <li><strong>Security Engine:</strong> Heuristic URL parser, entropy analyzer, keyword matcher, and
+              sanitizing proxy.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-card-icon">🚀</div>
+            <div class="info-card-title">Future Enhancements</div>
+          </div>
+          <ul style="padding-left: 20px; color: var(--text-muted); font-size: 0.88rem; line-height: 1.8;">
+            <li>Deep-learning URL classification model trained on millions of phishing feeds.</li>
+            <li>Browser Extension (Chrome / Firefox / Edge) for real-time link protection.</li>
+            <li>Android mobile application with QR-code & SMS link scanning.</li>
+            <li>Full Remote Browser Isolation (RBI) powered by Docker container streaming.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Proceed Warning Confirmation Modal -->
+  <div id="warning-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div style="font-size: 2rem; margin-bottom: 0.75rem;">⚠️</div>
+      <h3 style="color: #000000; font-size: 1.4rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem;">Proceed with Caution?</h3>
+      <p style="color: #27272a; font-size: 0.92rem; font-weight: 600; line-height: 1.5; margin-bottom: 1rem;">
+        CyberShield detected suspicious characteristics for:
+      </p>
+      <div id="modal-target-url"
+        style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; background: #ffde00; border: 2px solid #000000; padding: 0.75rem; color: #000000; word-break: break-all; margin-bottom: 1.25rem;">
+        https://example.com
+      </div>
+      <p style="color: #000000; background: #ffe4e6; border: 2px solid #000000; padding: 0.75rem; font-size: 0.88rem; font-weight: 600; line-height: 1.5; margin-bottom: 1.75rem;">
+        Do NOT enter your passwords, credit cards, or personal information on this page. We strongly recommend opening
+        this site inside the <strong>SafeView Sandbox</strong> instead.
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; flex-wrap: wrap;">
+        <button class="btn-secondary" onclick="CyberShield.closeModal()">
+          Cancel & Stay Safe
+        </button>
+        <button class="btn-scan" style="background: var(--risk-med); color: #000;"
+          onclick="CyberShield.confirmProceedAnyway()">
+          Proceed Anyway
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast-msg" class="toast-msg">
+    <span>🛡️</span>
+    <span id="toast-text">CyberShield Active</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
